@@ -393,15 +393,33 @@
        MAIN CONTENT
     ========================== */
 
-    main {
-      padding: 20px 0 75px;
-    }
+    
+/* =========================
+   MAIN CONTENT
+========================== */
 
-    section {
-      padding: 48px 0;
-      border-bottom: 1px solid var(--border);
-      scroll-margin-top: 85px;
-    }
+main {
+  padding: 30px 0 75px;
+}
+
+/* Default sections */
+main > section {
+  padding: 42px 0;
+  border-bottom: none;
+  scroll-margin-top: 85px;
+}
+
+/* Alternating inset panels */
+main > section:nth-of-type(even) {
+  width: calc(100% - 28px);
+  margin: 18px auto;
+  padding: 32px 30px;
+
+  background: #F5F8FC;
+  border: 1px solid #E5EAF1;
+  border-radius: 14px;
+}
+
 
     .section-title {
       position: relative;
@@ -662,9 +680,16 @@
         height: 155px;
       }
 
-      section {
-        padding: 38px 0;
-      }
+      main > section {
+  padding: 32px 0;
+}
+
+main > section:nth-of-type(even) {
+  width: calc(100% - 12px);
+  margin: 14px auto;
+  padding: 25px 20px;
+  border-radius: 12px;
+}
 
       .interest-grid {
         grid-template-columns: 1fr;
