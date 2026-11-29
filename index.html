@@ -119,26 +119,47 @@
       padding: 7px 0;
     }
 
-    nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 1px;
-      width: 0;
-      height: 2px;
-      border-radius: 5px;
-      background: var(--accent);
-      transition: width 0.3s ease;
-    }
+    nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 
-    nav a:hover {
-      color: var(--accent);
-      text-decoration: none;
-    }
+nav a {
+  color: #526075;
+  font-size: 13px;
+  font-weight: 550;
+  padding: 8px 14px;
+  border-radius: 7px;
+  position: relative;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
 
-    nav a:hover::after {
-      width: 100%;
-    }
+/* Hover effect */
+
+nav a:hover {
+  color: var(--accent);
+  background: #f1f6fd;
+  text-decoration: none;
+}
+
+/* Active navigation container */
+
+nav a.active {
+  color: var(--accent);
+  background: #eaf2fc;
+  font-weight: 650;
+}
+
+/* Remove old underline */
+
+nav a::after {
+  display: none;
+}
 
     /* =========================
        HERO SECTION
@@ -667,9 +688,13 @@ main > section:nth-of-type(even) {
         gap: 9px;
       }
 
-      nav {
-        gap: 10px 19px;
-      }
+     nav {
+  gap: 5px;
+}
+
+nav a {
+  padding: 7px 11px;
+}
 
       nav a {
         font-size: 12px;
@@ -762,7 +787,7 @@ main > section:nth-of-type(even) {
       <a class="brand" href="#home">Aizaz Ali Shah</a>
 
       <nav aria-label="Main navigation">
-        <a href="#about">About</a>
+        <a href="#about" class="active">About</a>
         <a href="#research">Research</a>
         <a href="#education">Education</a>
         <a href="#publications">Publications</a>
@@ -1104,6 +1129,53 @@ main > section:nth-of-type(even) {
     document.documentElement.classList.add("js-enabled");
 
     const sections = document.querySelectorAll("main section");
+    /* =========================
+   ACTIVE NAVIGATION
+========================= */
+
+const navLinks = document.querySelectorAll("nav a");
+
+const allSections = [
+  document.querySelector("#home"),
+  ...document.querySelectorAll("main section")
+];
+
+const activeObserver = new IntersectionObserver(
+  (entries) => {
+
+    entries.forEach((entry) => {
+
+      if (entry.isIntersecting) {
+
+        const activeId = entry.target.id;
+
+        navLinks.forEach((link) => {
+
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${activeId}`
+          );
+
+        });
+
+      }
+
+    });
+
+  },
+  {
+    rootMargin: "-25% 0px -65% 0px",
+    threshold: 0
+  }
+);
+
+allSections.forEach((section) => {
+
+  if (section) {
+    activeObserver.observe(section);
+  }
+
+});
 
     if ("IntersectionObserver" in window) {
 
