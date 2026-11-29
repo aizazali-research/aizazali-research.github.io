@@ -282,6 +282,120 @@
         padding: 32px 0;
       }
     }
+    
+/* Smooth page animations */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-label,
+.hero h1,
+.hero h2,
+.hero-description,
+.hero-links,
+.profile-photo {
+  animation: fadeInUp 0.8s ease both;
+}
+
+.hero h1 {
+  animation-delay: 0.15s;
+}
+
+.hero h2 {
+  animation-delay: 0.25s;
+}
+
+.hero-description {
+  animation-delay: 0.35s;
+}
+
+.hero-links {
+  animation-delay: 0.45s;
+}
+
+.profile-photo {
+  animation-delay: 0.1s;
+}
+
+/* Navigation hover animation */
+
+nav a {
+  transition: color 0.3s ease;
+}
+
+/* Research interest hover animation */
+
+.interest {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.interest:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+}
+
+/* Publication and education hover animation */
+
+.item {
+  transition: transform 0.3s ease;
+}
+
+.item:hover {
+  transform: translateX(4px);
+}
+
+/* Button hover animation */
+
+.button {
+  transition: background 0.3s ease,
+              color 0.3s ease,
+              transform 0.3s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+/* Accessibility: respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+    /* Scroll reveal animation */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
   </style>
 </head>
 
@@ -466,26 +580,21 @@ Visual Learning and Multimodal Systems.
     <section id="contact">
       <h2 class="section-title">Contact</h2>
 
-      <div class="contact-box">
-        <p>
-          I welcome academic discussions, research collaborations,
-          and opportunities to contribute to research in computer
-          vision, deep learning, and artificial intelligence.
-        </p>
+      
+<div class="contact-box">
+  <p>
+    I welcome academic discussions, research collaborations,
+    and opportunities to contribute to research in computer
+    vision, deep learning, and artificial intelligence.
+  </p>
 
-        <p style="margin-top: 14px;">
-          GitHub:
-          <a href="https://github.com/aizazali-research"
-             target="_blank" rel="noopener noreferrer">
-            github.com/aizazali-research
-          </a>
-        </p>
+  <p style="margin-top: 14px;">
+    Email:
+    <a href="mailto:feedback.aizaz@gmail.com">
+    </a>
+  </p>
+</div>
 
-        <p style="margin-top: 8px; color: #64748b;">
-          Professional email and additional academic profiles
-          will be added here.
-        </p>
-      </div>
     </section>
 
   </main>
@@ -497,6 +606,22 @@ Visual Learning and Multimodal Systems.
       Academic Website & Research Portfolio
     </div>
   </footer>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
 
+  document.querySelectorAll("main section").forEach((section) => {
+    section.classList.add("reveal");
+    observer.observe(section);
+  });
+</script>
 </body>
 </html>
