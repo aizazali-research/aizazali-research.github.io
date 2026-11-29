@@ -4,19 +4,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Academic website of Aizaz Ali Shah, researcher in computer vision, deep learning, and multimodal learning.">
+
+  <meta name="description" content="Academic website of Aizaz Ali Shah, researcher in artificial intelligence, computer vision, deep learning, and multimodal learning.">
   <meta name="author" content="Aizaz Ali Shah">
+  <meta name="theme-color" content="#ffffff">
+
   <title>Aizaz Ali Shah | Academic Website</title>
 
   <style>
     :root {
       --background: #ffffff;
-      --surface: #f7f8fa;
-      --text: #202938;
-      --muted: #64748b;
-      --accent: #2457a7;
-      --border: #e5e9ef;
-      --max-width: 1040px;
+      --surface: #f7f9fc;
+      --surface-blue: #f1f6fd;
+      --text: #172338;
+      --muted: #637187;
+      --accent: #285ca8;
+      --accent-dark: #1d477f;
+      --border: #e5eaf1;
+      --max-width: 1080px;
+      --shadow: 0 12px 35px rgba(28, 56, 93, 0.07);
     }
 
     * {
@@ -31,21 +37,23 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--background);
       color: var(--text);
       line-height: 1.75;
       font-size: 15px;
+      overflow-x: hidden;
     }
 
     a {
       color: var(--accent);
       text-decoration: none;
+      transition: color 0.25s ease;
     }
 
     a:hover {
-      text-decoration: underline;
+      color: var(--accent-dark);
     }
 
     .container {
@@ -53,104 +61,314 @@
       margin: auto;
     }
 
+    /* =========================
+       NAVIGATION
+    ========================== */
+
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.91);
+      border-bottom: 1px solid rgba(229, 234, 241, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
     .navbar {
-      min-height: 70px;
+      min-height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 25px;
     }
 
     .brand {
       color: var(--text);
-      font-weight: 700;
+      font-weight: 750;
       font-size: 17px;
+      letter-spacing: -0.4px;
       white-space: nowrap;
+    }
+
+    .brand:hover {
+      color: var(--accent);
+      text-decoration: none;
     }
 
     nav {
       display: flex;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 22px;
+      gap: 27px;
     }
 
     nav a {
-      color: #475569;
+      color: #526075;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 550;
+      position: relative;
+      padding: 7px 0;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 1px;
+      width: 0;
+      height: 2px;
+      border-radius: 5px;
+      background: var(--accent);
+      transition: width 0.3s ease;
     }
 
     nav a:hover {
       color: var(--accent);
+      text-decoration: none;
     }
 
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* =========================
+       HERO SECTION
+    ========================== */
+
     .hero {
-      padding: 92px 0 78px;
-      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 100px 0 90px;
       border-bottom: 1px solid var(--border);
+
+      background: linear-gradient(
+        125deg,
+        #f8fafc,
+        #ffffff,
+        #f0f6ff,
+        #ffffff
+      );
+
+      background-size: 300% 300%;
+      animation: gradientFlow 18s ease-in-out infinite alternate;
+    }
+
+    /* Moving gradient */
+
+    @keyframes gradientFlow {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* Ambient blue glow */
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+
+      width: 620px;
+      height: 620px;
+      top: -230px;
+      right: -130px;
+
+      border-radius: 50%;
+
+      background: radial-gradient(
+        circle,
+        rgba(66, 133, 220, 0.15) 0%,
+        rgba(110, 164, 235, 0.08) 38%,
+        transparent 70%
+      );
+
+      filter: blur(38px);
+      animation: glowMovement 16s ease-in-out infinite alternate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+
+      width: 440px;
+      height: 440px;
+      left: -230px;
+      bottom: -260px;
+
+      border-radius: 50%;
+
+      background: radial-gradient(
+        circle,
+        rgba(76, 139, 220, 0.10),
+        transparent 70%
+      );
+
+      filter: blur(35px);
+      animation: glowMovementTwo 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowMovement {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(-100px, 100px) scale(1.2);
+      }
+    }
+
+    @keyframes glowMovementTwo {
+      from {
+        transform: translate(0, 0);
+      }
+
+      to {
+        transform: translate(100px, -70px);
+      }
+    }
+
+    /* Neural network canvas */
+
+    #neural-network {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.62;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
     }
 
     .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
       color: var(--accent);
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 2.2px;
       font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 16px;
+      font-weight: 750;
+
+      margin-bottom: 23px;
+
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-label::before {
+      content: "";
+      width: 23px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 5px;
+    }
+
+    .profile-photo {
+      width: 155px;
+      height: 175px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 10px;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 28px rgba(31, 62, 102, 0.12);
+      display: block;
+      margin-bottom: 25px;
     }
 
     .hero h1 {
-      font-size: clamp(36px, 6vw, 53px);
-      line-height: 1.2;
-      letter-spacing: -1.8px;
+      font-size: clamp(38px, 6vw, 58px);
+      line-height: 1.16;
+      letter-spacing: -2px;
+      font-weight: 750;
       margin-bottom: 14px;
+      color: #172338;
+
+      animation: fadeUp 0.9s 0.12s ease both;
     }
-    .profile-photo {
-  width: 150px;
-  height: 170px;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  border: 1px solid var(--border);
-  display: block;
-}
 
     .hero h2 {
-      font-size: 19px;
-      color: #475569;
+      font-size: clamp(17px, 2.5vw, 21px);
+      color: #52647c;
       font-weight: 500;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
+
+      animation: fadeUp 0.9s 0.24s ease both;
     }
 
     .hero-description {
-      max-width: 760px;
+      max-width: 780px;
       color: #526174;
       font-size: 15px;
+      line-height: 1.95;
+
+      animation: fadeUp 0.9s 0.36s ease both;
     }
 
     .hero-links {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
-      margin-top: 27px;
+      margin-top: 30px;
+
+      animation: fadeUp 0.9s 0.48s ease both;
     }
 
+    /* Hero entrance animation */
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================
+       BUTTONS
+    ========================== */
+
     .button {
-      display: inline-block;
-      padding: 9px 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 10px 19px;
       border: 1px solid var(--accent);
-      border-radius: 5px;
+      border-radius: 6px;
+
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 650;
+
+      transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      text-decoration: none;
+      box-shadow: 0 7px 18px rgba(36, 87, 167, 0.12);
     }
 
     .button.primary {
@@ -158,53 +376,136 @@
       color: white;
     }
 
-    .button.secondary {
-      color: var(--accent);
+    .button.primary:hover {
+      background: var(--accent-dark);
     }
 
+    .button.secondary {
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .button.secondary:hover {
+      background: #edf4fd;
+    }
+
+    /* =========================
+       MAIN CONTENT
+    ========================== */
+
     main {
-      padding: 20px 0 70px;
+      padding: 20px 0 75px;
     }
 
     section {
-      padding: 42px 0;
+      padding: 48px 0;
       border-bottom: 1px solid var(--border);
+      scroll-margin-top: 85px;
     }
 
     .section-title {
-      font-size: 23px;
-      letter-spacing: -0.4px;
-      margin-bottom: 22px;
+      position: relative;
+      font-size: 24px;
+      letter-spacing: -0.6px;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: var(--text);
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 35px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 5px;
+      margin-top: 10px;
     }
 
     .section-intro {
       color: var(--muted);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
+    /* =========================
+       ABOUT
+    ========================== */
+
     .about-text {
-      color: #475569;
-      max-width: 850px;
+      color: #526174;
+      max-width: 880px;
+      line-height: 1.95;
+      font-size: 15px;
     }
+
+    .about-text + .about-text {
+      margin-top: 15px;
+    }
+
+    /* =========================
+       RESEARCH INTERESTS
+    ========================== */
 
     .interest-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 14px;
     }
 
     .interest {
+      position: relative;
+      overflow: hidden;
+
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 13px 16px;
-      border-radius: 5px;
-      font-weight: 500;
+      padding: 16px 19px;
+      border-radius: 7px;
+
+      font-weight: 550;
       font-size: 14px;
+      color: #34445a;
+
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
     }
 
+    .interest::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s ease;
+    }
+
+    .interest:hover {
+      transform: translateY(-4px);
+      background: #ffffff;
+      border-color: #cbdcf1;
+      box-shadow: var(--shadow);
+    }
+
+    .interest:hover::before {
+      transform: scaleY(1);
+    }
+
+    /* =========================
+       EDUCATION & PUBLICATIONS
+    ========================== */
+
     .item {
-      padding: 18px 0;
+      position: relative;
+      padding: 23px 0;
       border-bottom: 1px solid var(--border);
+
+      transition: transform 0.3s ease;
     }
 
     .item:last-child {
@@ -213,356 +514,332 @@
 
     .item h3 {
       font-size: 16px;
-      line-height: 1.5;
-      margin-bottom: 5px;
+      line-height: 1.6;
+      font-weight: 650;
+      color: #26374d;
+      margin-bottom: 7px;
     }
 
     .meta {
       color: var(--muted);
       font-size: 13px;
-      margin-bottom: 7px;
+      margin-bottom: 9px;
+      line-height: 1.8;
     }
 
     .item p {
       color: #526174;
       font-size: 14px;
+      margin: 8px 0;
+    }
+
+    .item > a {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 650;
+      margin-top: 5px;
+    }
+
+    .item > a::after {
+      content: " ↗";
     }
 
     .tag {
       display: inline-block;
       background: #edf3fc;
-      color: #2457a7;
-      border-radius: 3px;
-      padding: 2px 8px;
+      color: var(--accent);
+      border-radius: 4px;
+      padding: 4px 10px;
       font-size: 11px;
-      font-weight: 600;
-      margin-right: 5px;
-      margin-top: 7px;
+      font-weight: 650;
+      margin-top: 8px;
     }
-    .item p {
-  margin: 8px 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
+
+    /* =========================
+       CONTACT
+    ========================== */
 
     .contact-box {
-      background: var(--surface);
+      position: relative;
+      background: linear-gradient(
+        120deg,
+        #f5f8fd,
+        #fbfcff
+      );
+
       border: 1px solid var(--border);
-      padding: 24px;
-      border-radius: 6px;
+      padding: 28px;
+      border-radius: 9px;
+      box-shadow: 0 5px 20px rgba(30, 60, 100, 0.035);
     }
 
+    .contact-box p {
+      color: #526174;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 650;
+      color: var(--accent);
+      margin-top: 13px;
+      font-size: 15px;
+    }
+
+    .email-link:hover {
+      text-decoration: underline;
+    }
+
+    .email-icon {
+      width: 19px;
+      height: 19px;
+      vertical-align: middle;
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
     footer {
-      padding: 25px 0;
+      padding: 30px 0;
       text-align: center;
       color: var(--muted);
       font-size: 12px;
+      line-height: 1.9;
+      background: #fafbfd;
     }
 
-    @media (max-width: 700px) {
+    /* =========================
+       SCROLL REVEAL
+    ========================== */
+
+    .js-enabled .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition:
+        opacity 0.75s ease,
+        transform 0.75s ease;
+    }
+
+    .js-enabled .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================
+       RESPONSIVE DESIGN
+    ========================== */
+
+    @media (max-width: 760px) {
       .navbar {
         align-items: flex-start;
         flex-direction: column;
-        padding: 15px 0;
+        padding: 14px 0;
+        gap: 9px;
       }
 
       nav {
-        gap: 12px 17px;
+        gap: 10px 19px;
+      }
+
+      nav a {
+        font-size: 12px;
       }
 
       .hero {
-        padding: 65px 0 55px;
+        padding: 70px 0 65px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.4px;
+      }
+
+      .profile-photo {
+        width: 135px;
+        height: 155px;
+      }
+
+      section {
+        padding: 38px 0;
       }
 
       .interest-grid {
         grid-template-columns: 1fr;
       }
+    }
 
-      section {
-        padding: 32px 0;
+    @media (max-width: 420px) {
+      .container {
+        width: 91%;
+      }
+
+      .hero {
+        padding: 58px 0 52px;
+      }
+
+      .hero-links {
+        gap: 9px;
+      }
+
+      .button {
+        padding: 9px 13px;
+        font-size: 12px;
+      }
+
+      .contact-box {
+        padding: 20px;
       }
     }
-    
-/* Smooth page animations */
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+    /* =========================
+       ACCESSIBILITY
+    ========================== */
 
-.hero-label,
-.hero h1,
-.hero h2,
-.hero-description,
-.hero-links,
-.profile-photo {
-  animation: fadeInUp 0.8s ease both;
-}
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
 
-.hero h1 {
-  animation-delay: 0.15s;
-}
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
 
-.hero h2 {
-  animation-delay: 0.25s;
-}
-
-.hero-description {
-  animation-delay: 0.35s;
-}
-
-.hero-links {
-  animation-delay: 0.45s;
-}
-
-.profile-photo {
-  animation-delay: 0.1s;
-}
-
-/* Navigation hover animation */
-
-nav a {
-  transition: color 0.3s ease;
-}
-
-/* Research interest hover animation */
-
-.interest {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.interest:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
-}
-
-/* Publication and education hover animation */
-
-.item {
-  transition: transform 0.3s ease;
-}
-
-.item:hover {
-  transform: translateX(4px);
-}
-
-/* Button hover animation */
-
-.button {
-  transition: background 0.3s ease,
-              color 0.3s ease,
-              transform 0.3s ease;
-}
-
-.button:hover {
-  transform: translateY(-2px);
-}
-
-/* Accessibility: respect reduced-motion preferences */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-    /* Scroll reveal animation */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-    
-/* Animated hero background */
-.hero {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(
-    135deg,
-    #f8fafc,
-    #ffffff,
-    #f0f6ff,
-    #ffffff
-  );
-  background-size: 250% 250%;
-  animation: heroGradientShift 18s ease-in-out infinite alternate;
-}
-
-/* Soft ambient blue glow */
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 550px;
-  height: 550px;
-  top: -180px;
-  right: -120px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(59, 130, 246, 0.13) 0%,
-    rgba(96, 165, 250, 0.06) 40%,
-    transparent 70%
-  );
-  filter: blur(35px);
-  z-index: 0;
-  pointer-events: none;
-  animation: ambientGlow 14s ease-in-out infinite alternate;
-}
-
-/* Neural network canvas */
-#neural-network {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.55;
-}
-
-/* Keep all hero content above the animations */
-.hero > .container {
-  position: relative;
-  z-index: 2;
-}
-
-/* Background animation */
-@keyframes heroGradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 100% 50%;
-  }
-}
-
-/* Ambient glow movement */
-@keyframes ambientGlow {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(-100px, 80px) scale(1.2);
-  }
-}
-
-/* Accessibility: respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  .hero {
-    animation: none;
-  }
-
-  .hero::before {
-    animation: none;
-  }
-}
-
+      .js-enabled .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
   </style>
 </head>
 
 <body>
 
+  <!-- NAVIGATION -->
+
   <header>
     <div class="container navbar">
+
       <a class="brand" href="#home">Aizaz Ali Shah</a>
 
-      <nav>
+      <nav aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#research">Research</a>
         <a href="#education">Education</a>
         <a href="#publications">Publications</a>
         <a href="#contact">Contact</a>
       </nav>
+
     </div>
   </header>
 
+
+  <!-- HERO SECTION -->
+
   <div class="hero" id="home">
+
     <canvas id="neural-network" aria-hidden="true"></canvas>
-    <div class="container">
-      <div class="hero-label">Academic Profile & Research Portfolio</div>
 
-<img src="profile.jpg" alt="Aizaz Ali Shah" class="profile-photo">
+    <div class="container hero-content">
 
-<h1>Aizaz Ali Shah</h1>
+      <div class="hero-label">
+        Academic Profile & Research Portfolio
+      </div>
+
+      <img
+        src="profile.jpg"
+        alt="Aizaz Ali Shah"
+        class="profile-photo"
+      >
+
+      <h1>Aizaz Ali Shah</h1>
 
       <h2>Computer Vision & Deep Learning Researcher</h2>
 
       <p class="hero-description">
-  I am a computer science researcher with an academic background
-  in Information and Communication Engineering. My research
-  interests lie broadly in Artificial Intelligence, Machine
-  Learning, and Computer Vision, with a particular focus on
-  deep learning, visual representation
-  learning, and multimodal learning. I am interested in developing
-  advanced computational methods that enable machines to perceive,
-  interpret, and understand visual information, contributing to
-  the advancement of intelligent systems.
-</p>
+        I am a computer science researcher with an academic
+        background in Information and Communication Engineering.
+        My research interests lie broadly in Artificial Intelligence,
+        Machine Learning, and Computer Vision, with a particular
+        focus on deep learning, visual representation learning,
+        and multimodal learning. I am interested in developing
+        advanced computational methods that enable machines to
+        perceive, interpret, and understand visual information,
+        contributing to the advancement of intelligent systems.
+      </p>
 
       <div class="hero-links">
-  <a class="button primary" href="#publications">View Publications</a>
 
-  <a class="button secondary" href="#research">Research Interests</a>
+        <a class="button primary" href="#publications">
+          View Publications
+        </a>
 
-  <a class="button secondary"
-     href="https://scholar.google.com/citations?user=KzD6QyUAAAAJ&hl=en"
-     target="_blank" rel="noopener noreferrer">
-    Google Scholar
-  </a>
-</div>
+        <a class="button secondary" href="#research">
+          Research Interests
+        </a>
+
+        <a
+          class="button secondary"
+          href="https://scholar.google.com/citations?user=KzD6QyUAAAAJ&hl=en"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google Scholar
+        </a>
+
+      </div>
+
     </div>
   </div>
 
+
+  <!-- MAIN CONTENT -->
+
   <main class="container">
 
+
+    <!-- ABOUT -->
+
     <section id="about">
+
       <h2 class="section-title">About Me</h2>
 
       <p class="about-text">
-       I Completed My Master's Degree in Information and Communication
-Engineering at the University of Electronic Science and
-Technology of China (UESTC), Chengdu, where I achieved a
-CGPA of 4.0/4.0 and ranked First in My Department.
-
-My Academic and Research Experience Has Allowed Me to Develop
-a Strong Foundation in Machine Learning, Deep Learning,
-Image Processing, and Computer Vision. Through My Research,
-I Have Worked on Developing Deep Learning-Based Approaches
-for Image Analysis and Restoration, Resulting in Multiple
-Research Publications.
-
-I Am Motivated to Pursue Further Research in Artificial
-Intelligence and Contribute to the Development of Robust
-Visual Learning and Multimodal Systems.
+        I completed my Master's degree in Information and
+        Communication Engineering at the University of Electronic
+        Science and Technology of China (UESTC), Chengdu, where
+        I achieved a CGPA of 4.0/4.0 and ranked first in my
+        department.
       </p>
+
+      <p class="about-text">
+        My academic and research experience has allowed me to
+        develop a strong foundation in Machine Learning, Deep
+        Learning, Image Processing, and Computer Vision. Through
+        my research, I have worked on developing deep learning-based
+        approaches for image analysis and restoration, resulting
+        in multiple research publications.
+      </p>
+
+      <p class="about-text">
+        I am motivated to pursue further research in Artificial
+        Intelligence and contribute to the development of robust
+        visual learning and multimodal systems.
+      </p>
+
     </section>
 
+
+    <!-- RESEARCH INTERESTS -->
+
     <section id="research">
+
       <h2 class="section-title">Research Interests</h2>
 
       <p class="section-intro">
@@ -570,146 +847,535 @@ Visual Learning and Multimodal Systems.
       </p>
 
       <div class="interest-grid">
+
         <div class="interest">Artificial Intelligence</div>
-        <div class="interest">Computer Vision and Deep Learning</div>
+
+        <div class="interest">
+          Computer Vision and Deep Learning
+        </div>
+
         <div class="interest">Machine Learning</div>
+
         <div class="interest">Vision-Language Models</div>
+
         <div class="interest">Multimodal Learning</div>
+
         <div class="interest">Generative Models</div>
+
       </div>
+
     </section>
 
+
+    <!-- EDUCATION -->
+
     <section id="education">
+
       <h2 class="section-title">Education</h2>
 
       <div class="item">
-        <h3>Master's in Information and Communication Engineering</h3>
+
+        <h3>
+          Master's in Information and Communication Engineering
+        </h3>
+
         <div class="meta">
           University of Electronic Science and Technology of China
           (UESTC), Chengdu, China | 2024 – 2026
         </div>
+
         <p>
           CGPA: 4.0/4.0 | Ranked 1st in Department
         </p>
-        <span class="tag">Academic Achievement Award</span>
+
+        <span class="tag">
+          Academic Achievement Award
+        </span>
+
       </div>
 
+
       <div class="item">
-        <h3>Bachelor of Science in Computer Science</h3>
+
+        <h3>
+          Bachelor of Science in Computer Science
+        </h3>
+
         <div class="meta">
           COMSATS University Islamabad, Pakistan | 2018 – 2022
         </div>
+
       </div>
+
     </section>
 
-    
-<section id="publications">
-  <h2 class="section-title">Publications</h2>
 
-  <p class="section-intro">
-    Selected peer-reviewed research publications.
-  </p>
+    <!-- PUBLICATIONS -->
 
-  <div class="item">
-    <h3>
-      TransDehazeGAN: A Dual-Stage TransformerGAN Framework
-      for Remote Sensing Image Dehazing
-    </h3>
-    <p>
-      Aizaz Ali Shah, Kesong Chen
-    </p>
-    <div class="meta">
-      Image and Vision Computing, 2026
-    </div>
-    <a href="https://doi.org/10.1016/j.imavis.2026.106084"
-       target="_blank" rel="noopener noreferrer">
-      View publication (DOI)
-    </a>
-  </div>
+    <section id="publications">
 
-  <div class="item">
-    <h3>
-      Image-Based Deep Learning Model for Food Classification
-      and Detection
-    </h3>
-    <p>
-      Yi Huang, Aizaz Ali Shah, Shanglong Xu, Chao Wu, Sheng Yan
-    </p>
-    <div class="meta">
-      Food Analytical Methods, Volume 19, Article 128, 2026
-    </div>
-    <a href="https://doi.org/10.1007/s12161-026-03034-7"
-       target="_blank" rel="noopener noreferrer">
-      View publication (DOI)
-    </a>
-  </div>
+      <h2 class="section-title">Publications</h2>
 
-  <div class="item">
-    <h3>
-      Hierarchical Series–Parallel Minichannel Cold Plate Design
-      for High-Power Active Phased Array Antennas
-    </h3>
-    <p>
-      Fahmee Maqsood Awan, Hongyan Cheng, Qiangqiang Li,
-      Shanglong Xu, Aizaz Ali Shah, Muhammad Adil Qadeer
-    </p>
-    <div class="meta">
-      International Journal of Thermal Sciences,
-      Volume 227, Article 110912, 2026
-    </div>
-    <a href="https://doi.org/10.1016/j.ijthermalsci.2026.110912"
-       target="_blank" rel="noopener noreferrer">
-      View publication (DOI)
-    </a>
-  </div>
-</section>
+      <p class="section-intro">
+        Selected peer-reviewed research publications.
+      </p>
+
+
+      <div class="item">
+
+        <h3>
+          TransDehazeGAN: A Dual-Stage TransformerGAN Framework
+          for Remote Sensing Image Dehazing
+        </h3>
+
+        <p>
+          Aizaz Ali Shah, Kesong Chen
+        </p>
+
+        <div class="meta">
+          Image and Vision Computing, 2026
+        </div>
+
+        <a
+          href="https://doi.org/10.1016/j.imavis.2026.106084"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View publication (DOI)
+        </a>
+
+      </div>
+
+
+      <div class="item">
+
+        <h3>
+          Image-Based Deep Learning Model for Food Classification
+          and Detection
+        </h3>
+
+        <p>
+          Yi Huang, Aizaz Ali Shah, Shanglong Xu, Chao Wu, Sheng Yan
+        </p>
+
+        <div class="meta">
+          Food Analytical Methods, Volume 19, Article 128, 2026
+        </div>
+
+        <a
+          href="https://doi.org/10.1007/s12161-026-03034-7"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View publication (DOI)
+        </a>
+
+      </div>
+
+
+      <div class="item">
+
+        <h3>
+          Hierarchical Series–Parallel Minichannel Cold Plate Design
+          for High-Power Active Phased Array Antennas
+        </h3>
+
+        <p>
+          Fahmee Maqsood Awan, Hongyan Cheng, Qiangqiang Li,
+          Shanglong Xu, Aizaz Ali Shah, Muhammad Adil Qadeer
+        </p>
+
+        <div class="meta">
+          International Journal of Thermal Sciences,
+          Volume 227, Article 110912, 2026
+        </div>
+
+        <a
+          href="https://doi.org/10.1016/j.ijthermalsci.2026.110912"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View publication (DOI)
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
 
     <section id="contact">
+
       <h2 class="section-title">Contact</h2>
 
-      
-<div class="contact-box">
-  <p>
-    I welcome academic discussions, research collaborations,
-    and opportunities to contribute to research in computer
-    vision, deep learning, and artificial intelligence.
-  </p>
+      <div class="contact-box">
 
-  <p style="margin-top: 14px;">
-    Email:
-    <a href="mailto:feedback.aizaz@gmail.com">
-      YOUR_EMAIL_ADDRESS
-    </a>
-  </p>
-</div>
+        <p>
+          I welcome academic discussions, research collaborations,
+          and opportunities to contribute to research in computer
+          vision, deep learning, and artificial intelligence.
+        </p>
+
+        <a
+          class="email-link"
+          href="mailto:feedback.aizaz@gmail.com"
+        >
+
+          <svg
+            class="email-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="m3 7 9 6 9-6"></path>
+          </svg>
+
+          feedback.aizaz@gmail.com
+
+        </a>
+
+      </div>
 
     </section>
 
   </main>
 
-  <footer>
-    <div class="container">
-      © 2026 Aizaz Ali Shah. All rights reserved.
-      <br>
-      Academic Website & Research Portfolio
-    </div>
-  </footer>
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.12
-  });
 
-  document.querySelectorAll("main section").forEach((section) => {
-    section.classList.add("reveal");
-    observer.observe(section);
-  });
-</script>
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container">
+
+      © 2026 Aizaz Ali Shah. All rights reserved.
+
+      <br>
+
+      Academic Website & Research Portfolio
+
+    </div>
+
+  </footer>
+
+
+  <!-- ANIMATION JAVASCRIPT -->
+
+  <script>
+
+    /* =========================
+       SCROLL REVEAL
+    ========================== */
+
+    document.documentElement.classList.add("js-enabled");
+
+    const sections = document.querySelectorAll("main section");
+
+    if ("IntersectionObserver" in window) {
+
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+          entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+
+              entry.target.classList.add("visible");
+
+              observer.unobserve(entry.target);
+
+            }
+
+          });
+
+        },
+        {
+          threshold: 0.10
+        }
+      );
+
+      sections.forEach((section) => {
+
+        section.classList.add("reveal");
+
+        revealObserver.observe(section);
+
+      });
+
+    }
+
+
+    /* =========================
+       NEURAL NETWORK ANIMATION
+    ========================== */
+
+    const canvas = document.getElementById("neural-network");
+    const ctx = canvas.getContext("2d");
+
+    const hero = document.querySelector(".hero");
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    let particles = [];
+    let animationFrame;
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+
+    const connectionDistance = 145;
+    const particleSpeed = 0.28;
+
+    function createParticles() {
+
+      particles = [];
+
+      const particleCount = Math.min(
+        65,
+        Math.max(28, Math.floor(canvasWidth / 17))
+      );
+
+      for (let i = 0; i < particleCount; i++) {
+
+        particles.push({
+
+          x: Math.random() * canvasWidth,
+
+          y: Math.random() * canvasHeight,
+
+          vx: (Math.random() - 0.5) * particleSpeed,
+
+          vy: (Math.random() - 0.5) * particleSpeed,
+
+          radius: Math.random() * 1.7 + 1
+
+        });
+
+      }
+
+    }
+
+
+    function resizeCanvas() {
+
+      const rect = hero.getBoundingClientRect();
+
+      canvasWidth = rect.width;
+      canvasHeight = rect.height;
+
+      const pixelRatio = Math.min(
+        window.devicePixelRatio || 1,
+        2
+      );
+
+      canvas.width = canvasWidth * pixelRatio;
+      canvas.height = canvasHeight * pixelRatio;
+
+      ctx.setTransform(
+        pixelRatio,
+        0,
+        0,
+        pixelRatio,
+        0,
+        0
+      );
+
+      createParticles();
+
+      drawNetwork();
+
+    }
+
+
+    function drawNetwork() {
+
+      ctx.clearRect(
+        0,
+        0,
+        canvasWidth,
+        canvasHeight
+      );
+
+      /* Draw connecting lines */
+
+      for (let i = 0; i < particles.length; i++) {
+
+        for (let j = i + 1; j < particles.length; j++) {
+
+          const dx = particles[i].x - particles[j].x;
+
+          const dy = particles[i].y - particles[j].y;
+
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < connectionDistance) {
+
+            const opacity =
+              (1 - distance / connectionDistance) * 0.22;
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+              particles[i].x,
+              particles[i].y
+            );
+
+            ctx.lineTo(
+              particles[j].x,
+              particles[j].y
+            );
+
+            ctx.strokeStyle =
+              `rgba(49, 105, 175, ${opacity})`;
+
+            ctx.lineWidth = 0.8;
+
+            ctx.stroke();
+
+          }
+
+        }
+
+      }
+
+
+      /* Draw network particles */
+
+      particles.forEach((particle) => {
+
+        ctx.beginPath();
+
+        ctx.arc(
+          particle.x,
+          particle.y,
+          particle.radius,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.fillStyle = "rgba(43, 100, 173, 0.48)";
+
+        ctx.fill();
+
+      });
+
+    }
+
+
+    function updateParticles() {
+
+      particles.forEach((particle) => {
+
+        particle.x += particle.vx;
+
+        particle.y += particle.vy;
+
+        if (
+          particle.x < 0 ||
+          particle.x > canvasWidth
+        ) {
+          particle.vx *= -1;
+        }
+
+        if (
+          particle.y < 0 ||
+          particle.y > canvasHeight
+        ) {
+          particle.vy *= -1;
+        }
+
+      });
+
+    }
+
+
+    function animateNetwork() {
+
+      updateParticles();
+
+      drawNetwork();
+
+      animationFrame = requestAnimationFrame(
+        animateNetwork
+      );
+
+    }
+
+
+    function startAnimation() {
+
+      cancelAnimationFrame(animationFrame);
+
+      if (reduceMotion.matches) {
+
+        drawNetwork();
+
+        return;
+
+      }
+
+      animateNetwork();
+
+    }
+
+
+    /* Initialize canvas */
+
+    resizeCanvas();
+
+    startAnimation();
+
+
+    /* Adapt to screen size */
+
+    if ("ResizeObserver" in window) {
+
+      const resizeObserver = new ResizeObserver(() => {
+
+        resizeCanvas();
+
+      });
+
+      resizeObserver.observe(hero);
+
+    } else {
+
+      window.addEventListener("resize", resizeCanvas);
+
+    }
+
+
+    /* Respect reduced-motion preference changes */
+
+    reduceMotion.addEventListener("change", () => {
+
+      startAnimation();
+
+    });
+
+
+    /* Pause animation when the page is hidden */
+
+    document.addEventListener("visibilitychange", () => {
+
+      if (document.hidden) {
+
+        cancelAnimationFrame(animationFrame);
+
+      } else {
+
+        startAnimation();
+
+      }
+
+    });
+
+  </script>
+
 </body>
 </html>
